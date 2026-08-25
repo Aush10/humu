@@ -1,0 +1,63 @@
+app/src/main/java/com/companion/sheets/
+├── SheetsCompanionApp.kt
+├── core/
+│   ├── auth/
+│   │   ├── AuthManager.kt                 // Credential Manager / GIS integration
+│   │   ├── TokenStorage.kt                // EncryptedSharedPreferences wrapper
+│   │   └── AuthInterceptor.kt             // Injects Bearer tokens & handles refresh
+│   ├── network/
+│   │   ├── GoogleWorkspaceClient.kt       // Retrofit & OkHttp provider
+│   │   └── ExponentialBackoffInterceptor.kt // Rate-limiting & 429 backoff
+│   └── util/
+│       └── Result.kt                      // Sealed Result Monad
+├── data/
+│   ├── local/
+│   │   ├── AppDatabase.kt                 // Room DB instance
+│   │   ├── dao/
+│   │   │   ├── OfflineActionDao.kt        // Mutation queue DAO
+│   │   │   └── ScriptSnippetDao.kt        // Local command strip templates
+│   │   └── entity/
+│   │       ├── OfflineActionEntity.kt
+│   │       └── ScriptSnippetEntity.kt
+│   ├── remote/
+│   │   ├── api/
+│   │   │   ├── GoogleSheetsApi.kt         // Sheets API v4 endpoints
+│   │   │   ├── AppsScriptApi.kt          // Apps Script REST API v1
+│   │   │   └── GoogleDriveApi.kt          // Drive API v3 (script discovery)
+│   │   └── dto/                           // Request / Response Data Transfer Objects
+│   └── repository/
+│       ├── SheetsRepositoryImpl.kt
+│       ├── ScriptManagementRepositoryImpl.kt
+│       └── OfflineQueueRepositoryImpl.kt
+├── domain/
+│   ├── engine/
+│   │   ├── ExecutionEngine.kt             // Strategy interface
+│   │   ├── DirectSheetsEngine.kt          // Sheets API v4 strategy
+│   │   └── MacroScriptEngine.kt           // Apps Script remote run strategy
+│   ├── model/
+│   │   ├── SpreadsheetRef.kt
+│   │   ├── RangeAddress.kt
+│   │   ├── CellMutation.kt
+│   │   └── ScriptProject.kt
+│   ├── recorder/
+│   │   ├── ActionRecorder.kt              // State machine capturing actions
+│   │   └── AppsScriptTranspiler.kt        // Transpiles mutations -> .gs code
+│   └── repository/
+│       ├── SheetsRepository.kt
+│       └── ScriptManagementRepository.kt
+├── worker/
+│   └── OfflineSyncWorker.kt               // WorkManager sequential sync worker
+└── ui/
+    ├── theme/
+    │   ├── Color.kt
+    │   ├── Theme.kt
+    │   └── Type.kt
+    ├── components/
+    │   ├── CommandStripBar.kt             // One-tap macro inject command strips
+    │   ├── StatusBadge.kt
+    │   └── ParameterSheet.kt              // Expandable macro parameter modal
+    └── screens/
+        ├── dashboard/                     // Spreadsheet picker & active sheet status
+        ├── direct_actions/                // Batch format, named ranges, data validation
+        ├── macro_runner/                  // Bound function execution & logs
+        └── script_editor/                 // Script tree viewer, injector & recorder
